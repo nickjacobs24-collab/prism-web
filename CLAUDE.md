@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-**STATUS: LIVE, POST-LAUNCH, ITERATING ON `main`.** The rebuild is complete and merged. **`main` is production and the single working branch — every push to `main` deploys.** The site is live at prismhealthco.com. The `rebuild` branch is retired and deleted. Outstanding: OG image, FAQ answers, Privacy/Terms, disclaimer, integration list. Do not re-run completed phases.
+**STATUS: LIVE, POST-LAUNCH, ITERATING ON `main`.** The rebuild is complete and merged. **`main` is production and the single working branch — every push to `main` deploys.** The site is live at prismhealthco.com. The `rebuild` branch is retired and deleted. Outstanding: OG image, FAQ answers, Privacy/Terms, disclaimer, integration list. Do not re-run completed phases. **App screenshots (Proof, HeresHow) are temporarily hidden pending copyright registration — see §11.18 for the one-line switch.**
 
 **Reading this file post-launch:** it was written as a pre-launch build spec, and parts of it still describe intentions the shipped site moved past. **Where this document and the code disagree, the code is correct** — the live site is the source of truth for what Prism is now. Sections reconciled against the code carry a SHIPPED marker; the rest may lag.
 
@@ -318,6 +318,7 @@ What exists now:
 15. **Brand row wordmarks are TEXT approximations** (weight/tracking styling per brand, ŌURA with macron) — official logo SVGs cannot be rendered accurately from code and were not fabricated; swap in licensed assets when supplied. Now on P3's dark band.
 16. **Consolidated-round notes (judge on preview):** the two-cream-depth mechanism and the trend-crop bridge visual are dead (superseded); the bridge's final accent line still sits at ~2.5:1 on cream (same §11.11 question); P4's grounded device rises from its card's bottom edge (containment, not content alteration); P7's accordion marker turns accent green on open — the "sparing green accents on interactions" call.
 17. **Human imagery pending founder direction** — P2 slot and P5 strip render HUMAN VISUAL TBD blocks; never source or generate imagery.
+18. **App screenshots temporarily hidden pending copyright registration (2026-11-24).** Both app-screen images — the sleep chart in Panel 4/Proof (`Progress 1.png` / `progress-2.png`) and the home screen in Panel 3/HeresHow (`Home.png` / `home-1.png`) — are hidden from display. **The switch is `SHOW_APP_SCREENSHOTS` in [app/sections/system.js](app/sections/system.js)** — flip it back to `true` to restore both. With it `false`, `Proof.js` renders eyebrow + headline only (centred, no figure), and `HeresHow.js` reflows from its left-image/right-text split to a single centred text column so neither panel reads as broken. Image files are untouched in `public/screens/` and `brief-assets/` — this is a display-only toggle, not a deletion.
 
 ### Logged app-side questions (not website work)
 

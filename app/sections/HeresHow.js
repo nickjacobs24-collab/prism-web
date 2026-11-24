@@ -1,7 +1,13 @@
 "use client";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { GRID, PANEL_PAD, Eyebrow, GAP_STACK } from "./system";
+import {
+  GRID,
+  PANEL_PAD,
+  Eyebrow,
+  GAP_STACK,
+  SHOW_APP_SCREENSHOTS,
+} from "./system";
 
 /*
  * Panel 3 — HOW IT WORKS (§4). DARK band (consolidated round band
@@ -9,6 +15,12 @@ import { GRID, PANEL_PAD, Eyebrow, GAP_STACK } from "./system";
  * allowance) / text RIGHT, with the wearable brand row beneath the
  * text. Brand row is text-styled wordmarks only — no fabricated
  * logos; swap for licensed SVGs when supplied.
+ *
+ * Temporarily hidden pending copyright registration — flip
+ * SHOW_APP_SCREENSHOTS in system.js to restore the split. With it
+ * hidden the panel reflows to a single centred text column (the
+ * page's statement-panel pattern, as used by Bridge/Trust) so there's
+ * no empty image slot.
  */
 
 export default function HeresHow() {
@@ -37,26 +49,41 @@ export default function HeresHow() {
           on the right. P4 is the page's dominant device moment — P3's phone
           stays a supporting visual, not the star. */}
       <div className={`${GRID} ${PANEL_PAD}`}>
-       <div className="mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2 md:gap-16">
+       <div
+         className={
+           SHOW_APP_SCREENSHOTS
+             ? "mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-2 md:gap-16"
+             : "mx-auto flex max-w-3xl flex-col items-center text-center"
+         }
+       >
         {/* Visual — left column, pulled toward centre. Home 1 placed as-is,
             no frame or styling around it. Position/size unchanged. */}
-        <motion.div
-          {...enter(0.18)}
-          className="order-2 justify-self-center md:order-1 md:justify-self-center"
-        >
-          <Image
-            src="/screens/home-1.png"
-            alt="Prism Home screen. Sleep at Stage 2, Improving. Immunity at Stage 3, Maintaining."
-            width={869}
-            height={1810}
-            sizes="(max-width: 768px) 66vw, 320px"
-            className="max-w-none select-none"
-            style={{ height: "min(66vh, 600px)", width: "auto" }}
-          />
-        </motion.div>
+        {SHOW_APP_SCREENSHOTS && (
+          <motion.div
+            {...enter(0.18)}
+            className="order-2 justify-self-center md:order-1 md:justify-self-center"
+          >
+            <Image
+              src="/screens/home-1.png"
+              alt="Prism Home screen. Sleep at Stage 2, Improving. Immunity at Stage 3, Maintaining."
+              width={869}
+              height={1810}
+              sizes="(max-width: 768px) 66vw, 320px"
+              className="max-w-none select-none"
+              style={{ height: "min(66vh, 600px)", width: "auto" }}
+            />
+          </motion.div>
+        )}
 
-        {/* Text — right */}
-        <div className={`order-1 flex flex-col ${GAP_STACK} md:order-2`}>
+        {/* Text — right when split; centred alone when the screenshot is
+            hidden. */}
+        <div
+          className={
+            SHOW_APP_SCREENSHOTS
+              ? `order-1 flex flex-col ${GAP_STACK} md:order-2`
+              : `flex flex-col items-center ${GAP_STACK}`
+          }
+        >
           <motion.div {...enter()}>
             <Eyebrow mode="dark">How it works</Eyebrow>
           </motion.div>

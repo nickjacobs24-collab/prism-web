@@ -1,7 +1,13 @@
 "use client";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { GRID, PANEL_PAD, Eyebrow, HEADLINE_STEPPED } from "./system";
+import {
+  GRID,
+  PANEL_PAD,
+  Eyebrow,
+  HEADLINE_STEPPED,
+  SHOW_APP_SCREENSHOTS,
+} from "./system";
 
 /*
  * Panel 4 — PROOF (§4, the standout). Third colour register: PURE JET
@@ -48,43 +54,49 @@ export default function Proof() {
             panel's overflow crops the bottom bezel so the device runs off the
             bottom edge while the chart and the three "Your sleep" cards stay
             fully visible. Crop is layout-only (no asset editing) and tunable
-            per breakpoint via --w (the render's display width). */}
-        <motion.figure {...enter(0.14)} className="flex w-full flex-col items-center">
-          <div
-            className="relative mx-auto w-full overflow-hidden rounded-[2rem] ring-1 ring-white/[0.08]"
-            style={{
-              /* --w drives the phone size AND the panel height. The height is
-                 set so the crop lands just below the "Your sleep" cards, in
-                 the straight bezel — the bottom rounded corners stay hidden
-                 and the phone reads as continuing beyond the panel.
-                 (Progress 2 aspect 713x1420 -> 1.99; crop ~0.93 -> 1.85.) */
-              "--w": "min(92vw, 380px)",
-              height: "calc(5rem + 1.85 * var(--w))",
-              /* Refined charcoal/graphite surface — a single soft radial for
-                 depth. No diagonal streak, no glow. Hairline top light +
-                 soft drop shadow give it material without competing. */
-              background:
-                "radial-gradient(130% 115% at 50% -12%, #26282c 0%, #181a1d 52%, #0d0e10 100%)",
-              boxShadow:
-                "0 40px 120px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.05)",
-            }}
-          >
-            {/* Progress 2 — full device render, transparent background, placed
-                directly on the graphite (no black box / no inner background).
-                Sat lower (top-20) for breathing room below the headline; the
-                panel's overflow crops the bottom bezel. */}
-            <Image
-              src="/screens/progress-2.png"
-              alt="Prism Sleep screen: a rising two-week sleep trend with a Magnesium marker, and Total, REM and Deep sleep summary cards."
-              width={713}
-              height={1420}
-              priority
-              sizes="(max-width: 768px) 92vw, 380px"
-              className="pointer-events-none absolute left-1/2 top-20 max-w-none -translate-x-1/2 select-none"
-              style={{ width: "var(--w)", height: "auto" }}
-            />
-          </div>
-        </motion.figure>
+            per breakpoint via --w (the render's display width).
+
+            Temporarily hidden pending copyright registration — flip
+            SHOW_APP_SCREENSHOTS in system.js to restore. With it hidden the
+            panel reflows to eyebrow + headline only, still centred. */}
+        {SHOW_APP_SCREENSHOTS && (
+          <motion.figure {...enter(0.14)} className="flex w-full flex-col items-center">
+            <div
+              className="relative mx-auto w-full overflow-hidden rounded-[2rem] ring-1 ring-white/[0.08]"
+              style={{
+                /* --w drives the phone size AND the panel height. The height is
+                   set so the crop lands just below the "Your sleep" cards, in
+                   the straight bezel — the bottom rounded corners stay hidden
+                   and the phone reads as continuing beyond the panel.
+                   (Progress 2 aspect 713x1420 -> 1.99; crop ~0.93 -> 1.85.) */
+                "--w": "min(92vw, 380px)",
+                height: "calc(5rem + 1.85 * var(--w))",
+                /* Refined charcoal/graphite surface — a single soft radial for
+                   depth. No diagonal streak, no glow. Hairline top light +
+                   soft drop shadow give it material without competing. */
+                background:
+                  "radial-gradient(130% 115% at 50% -12%, #26282c 0%, #181a1d 52%, #0d0e10 100%)",
+                boxShadow:
+                  "0 40px 120px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.05)",
+              }}
+            >
+              {/* Progress 2 — full device render, transparent background, placed
+                  directly on the graphite (no black box / no inner background).
+                  Sat lower (top-20) for breathing room below the headline; the
+                  panel's overflow crops the bottom bezel. */}
+              <Image
+                src="/screens/progress-2.png"
+                alt="Prism Sleep screen: a rising two-week sleep trend with a Magnesium marker, and Total, REM and Deep sleep summary cards."
+                width={713}
+                height={1420}
+                priority
+                sizes="(max-width: 768px) 92vw, 380px"
+                className="pointer-events-none absolute left-1/2 top-20 max-w-none -translate-x-1/2 select-none"
+                style={{ width: "var(--w)", height: "auto" }}
+              />
+            </div>
+          </motion.figure>
+        )}
       </div>
     </section>
   );

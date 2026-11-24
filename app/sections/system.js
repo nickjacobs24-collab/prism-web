@@ -45,6 +45,12 @@ export const GAP_SPLIT = "gap-10 md:gap-12";
 // built when the App Store link and badge asset exist.
 export const IS_LAUNCHED = false;
 
+// Temporary: app screenshots (Proof's sleep chart, HeresHow's home
+// screen) are hidden pending copyright registration. Flip to true to
+// bring them back — see CLAUDE.md for the note. Both panels reflow to
+// a text-only layout while this is false.
+export const SHOW_APP_SCREENSHOTS = false;
+
 // Every contained visual (UI fragments, device frames' outer wrap,
 // designed elements) shares one radius + treatment, tinted per mode.
 export function Contained({ as: Tag = "div", mode = "dark", className = "", children }) {
