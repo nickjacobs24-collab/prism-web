@@ -1,6 +1,5 @@
 import "./globals.css";
 import { Inter, Newsreader } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
 
 /*
  * Typography: ONE sans family — Inter — for everything (headlines, body,
@@ -44,7 +43,6 @@ export default function RootLayout({ children }) {
     >
       <body className="antialiased">
         {children}
-        <Analytics />
       </body>
     </html>
   );

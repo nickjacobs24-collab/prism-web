@@ -49,11 +49,6 @@ export default function Privacy() {
 
       <h2>Website analytics</h2>
       <p>
-        <strong>
-          Draft for Mona&rsquo;s approval. Not final wording.
-        </strong>
-      </p>
-      <p>
         We use PostHog to count visits to this website and to see which link
         brought people here. We do not use cookies for this. IP addresses are
         anonymised. You can opt out at any time using the &ldquo;Opt out of
