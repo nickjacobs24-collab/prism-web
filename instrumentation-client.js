@@ -5,7 +5,8 @@ import posthog from "posthog-js";
 // Skipped in local dev so test sessions never send events to production.
 if (process.env.NODE_ENV === "production") {
   posthog.init("phc_swZK9z9seeFSmfCnNas734MtVJUh6w39ustKFdpGoJMo", {
-    api_host: "https://eu.i.posthog.com",
+    api_host: "/ingest",
+    ui_host: "https://eu.posthog.com",
     persistence: "memory",
     autocapture: false,
     capture_pageview: "history_change",
