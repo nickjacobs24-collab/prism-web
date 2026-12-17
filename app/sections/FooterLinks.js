@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { analyticsState, optOut } from "@/lib/analytics-optout";
 
 /*
  * Footer links. Privacy, Consumer Health Privacy and Terms are real pages
@@ -12,6 +13,10 @@ import { useEffect, useRef, useState } from "react";
  */
 export default function FooterLinks() {
   const [open, setOpen] = useState(false);
+  const [analytics, setAnalytics] = useState("on");
+  useEffect(() => {
+    setAnalytics(analyticsState());
+  }, []);
   const wrapRef = useRef(null);
   const closeBtnRef = useRef(null);
   const triggerRef = useRef(null);
@@ -41,6 +46,25 @@ export default function FooterLinks() {
       <a href="/privacy" className="hover:text-white">
         Privacy
       </a>
+      <span aria-hidden="true" className="h-3 w-px bg-white/20" />
+
+      <span className="flex items-center">
+        {analytics !== "on" ? (
+          <span role="status" className="text-white/70">
+            {analytics === "saved"
+              ? "PostHog analytics off. Your choice is saved on this device."
+              : "PostHog analytics off for this visit. Your browser couldn’t save your choice."}
+          </span>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setAnalytics(optOut())}
+            className="cursor-pointer text-white/70 transition-colors hover:text-white"
+          >
+            Opt out of analytics
+          </button>
+        )}
+      </span>
       <span aria-hidden="true" className="h-3 w-px bg-white/20" />
 
       <a href="/terms" className="hover:text-white">

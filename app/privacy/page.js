@@ -47,6 +47,20 @@ export default function Privacy() {
         United States section of this notice.
       </p>
 
+      <h2>Website analytics</h2>
+      <p>
+        <strong>
+          Draft for Mona&rsquo;s approval. Not final wording.
+        </strong>
+      </p>
+      <p>
+        We use PostHog to count visits to this website and to see which link
+        brought people here. We do not use cookies for this. IP addresses are
+        anonymised. You can opt out at any time using the &ldquo;Opt out of
+        analytics&rdquo; link in the footer of the website. We remember your
+        choice on your device so it applies to future visits.
+      </p>
+
       <h2>Who is responsible for your information?</h2>
       <p>
         Prism is operated by Prism Digital Ventures Limited, a company
